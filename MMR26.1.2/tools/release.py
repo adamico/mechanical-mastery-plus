@@ -90,6 +90,9 @@ class Pack:
     def tag(self, version):
         return f"{self.tag_prefix}{version}"
 
+    def has_tag(self, tag):
+        return bool(self.git("rev-parse", "-q", "--verify", f"refs/tags/{tag}", check=False))
+
     def client_zip(self, version):
         return self.root / "releases" / version / f"{self.slug}-{version}.zip"
 
@@ -144,7 +147,7 @@ class Pack:
         """The items, blocks and fluids of the companion mod's released <version>, by its item definitions and
         blockstates at its tag: its Java sources build some ids, and the checkout can be ahead of the release."""
         tag = f"{COMPANION}-v{version}"
-        if not self.git("rev-parse", "-q", "--verify", f"refs/tags/{tag}", check=False):
+        if not self.has_tag(tag):
             raise Refused(f"the pack names its companion mod {version}, but the tag {tag} doesn't exist here, so its "
                           f"recipes can't be checked; fetch it first: git fetch origin tag {tag}")
         assets = f"mod/src/main/resources/assets/{COMPANION}"
@@ -161,11 +164,13 @@ class Pack:
         if not any(used.values()):
             return
         version = self.companion_version()
-        known = self.companion_ids(version) if version else set()
+        if not version:
+            raise Refused(f"the pack's recipes use {COMPANION}: ids, but no jar in mods/ is the companion mod's.")
+        known = self.companion_ids(version)
         lacking = [f"  {path}: {', '.join(sorted(ids - known))}" for path, ids in used.items() if ids - known]
         if lacking:
-            lacks = f"Core {version}, the companion mod mods/ names, lacks" if version else "mods/ names no companion mod for"
-            raise Refused(f"{len(lacking)} of the pack's recipes use what {lacks}:\n" + "\n".join(lacking))
+            raise Refused(f"{len(lacking)} of the pack's recipes use what its companion mod {version}, the version mods/ "
+                          f"names, doesn't have:\n" + "\n".join(lacking))
 
 
 def used_ids(recipe):
@@ -245,7 +250,7 @@ def cut(pack, version, packwiz, out=print):
         raise Refused("a cut commits index.toml and pack.toml, which only main commits: cut on main.")
     if pack.text("status", "--porcelain", "--", "."):
         raise Refused("the pack folder has changes; commit or stash them first.")
-    if pack.git("rev-parse", "-q", "--verify", f"refs/tags/{tag}", check=False):
+    if pack.has_tag(tag):
         raise Refused(f"{tag} already exists.")
     pack.check_recipes()
     previous = pack.last_release()
