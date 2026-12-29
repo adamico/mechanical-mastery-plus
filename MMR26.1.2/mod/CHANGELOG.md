@@ -4,6 +4,8 @@ Written for the pack and its players: what Mechanical Mastery Reborn Core adds, 
 
 ## Unreleased
 
+## 0.3.1
+
 - EMI shows the page on how the Pelican makes the Vital Essence, for both; the page failed to load (#379).
 
 ## 0.3.0
