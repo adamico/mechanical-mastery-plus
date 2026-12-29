@@ -225,13 +225,15 @@ class Publish(unittest.TestCase):
                          f"    formatSpecific:\n        ignoreProject:\n"
                          f"            - 11 # A\n            - 13 # Zoom\n"
                          f"    additionalFiles:\n"
-                         f"        - url: https://mediafilez.forgecdn.net/files/1100/1/a-1.0.jar\n"
+                         f"        - url: https://mediafilez.forgecdn.net/files/110/1/a-1.0.jar\n"
                          f"          destination: mods/a-1.0.jar\n",
                          self.server_config())
         self.assertEqual("https://mediafilez.forgecdn.net/files/9338/333/test-pack-0.0.1.zip",
                          release.cdn_url(9338333, "test-pack-0.0.1.zip"))
         self.assertEqual("https://mediafilez.forgecdn.net/files/8008/320/BetterF3-18.0.2%2BNeoForge-26.1.jar",
                          release.cdn_url(8008320, "BetterF3-18.0.2+NeoForge-26.1.jar"))
+        self.assertEqual("https://mediafilez.forgecdn.net/files/10701/443/beltworks-0.6.0.jar",
+                         release.cdn_url(10701443, "beltworks-0.6.0.jar"))
 
     def test_the_server_pack_installs_the_tagged_neoforge(self):
         # ServerStarter can't read a NeoForge version from the manifest, so the server pack names the tag's.

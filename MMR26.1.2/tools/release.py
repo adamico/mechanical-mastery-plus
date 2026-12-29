@@ -318,11 +318,10 @@ def titled(name, version):
 
 
 def cdn_url(file_id, file_name):
-    """Where CurseForge's CDN serves a file: its id split after four digits, without leading zeros, and its
+    """Where CurseForge's CDN serves a file: its id split at the thousands, without leading zeros, and its
     name percent-encoded, since the CDN refuses a literal + (403). The older media.forgecdn.net host refuses
     every download now; mediafilez serves the same paths."""
-    digits = str(file_id)
-    return f"https://mediafilez.forgecdn.net/files/{int(digits[:4])}/{int(digits[4:])}/{urllib.parse.quote(file_name)}"
+    return f"https://mediafilez.forgecdn.net/files/{file_id // 1000}/{file_id % 1000}/{urllib.parse.quote(file_name)}"
 
 
 # ServerStarter reads a loader version from the manifest by cutting "forge-" off its id, which garbles
