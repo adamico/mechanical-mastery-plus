@@ -1,13 +1,13 @@
 name = "Mechanical Mastery Reborn Core"
-filename = "mechanicalmasteryreborn-0.2.0.jar"
+filename = "mechanicalmasteryreborn-0.3.0.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "a5153799fbd3178343d0b70831ebef1358a17a5b"
+hash-format = "sha256"
+hash = "5c7c2b18d181c128e57a01f6297f05b8d11d64be846d20bb280b43bcbcd803d9"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9469842
+file-id = 9632197
 project-id = 1786543
