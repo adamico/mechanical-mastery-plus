@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- EMI shows how the Pelican makes the Vital Essence, on the Vital Essence and on the Pelican; the page failed to load. It comes with Mechanical Mastery Reborn Core 0.3.1 (#379).
+
 ## 0.0.7
 
 - Mechanical Mastery Reborn Core 0.3.0 replaces 0.2.0: it brings the Pelican, the Homunculus, the Vital Spark, the Wave Caller and food quality through life's chain, which the pack's recipes, Shop and manual already count on, and it is the version made for Craftworks 0.11.7 and later.
