@@ -1,13 +1,13 @@
 name = "Fieldworks"
-filename = "fieldworks-0.7.3.jar"
+filename = "fieldworks-0.8.0.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "f6ed6a4bc697803ffdb1c20c97c6c300d3840901"
+hash-format = "sha256"
+hash = "262f2ac61e559c0633e8038ad7698df9a0e318dffcf2960b8122969dd25070e5"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9555941
+file-id = 10701459
 project-id = 1737485

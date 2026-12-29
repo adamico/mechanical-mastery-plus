@@ -1,13 +1,13 @@
 name = "Beltworks"
-filename = "beltworks-0.5.10.jar"
+filename = "beltworks-0.6.0.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "2c8ff3b9b16f4d2f0d70a5bc884da801c6791998"
+hash-format = "sha256"
+hash = "e8df1a9e6bcc2c4a56d95c11aae3d39d0c51fb60378faeb3f06a42a6f1090871"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9634673
+file-id = 10701443
 project-id = 1714527

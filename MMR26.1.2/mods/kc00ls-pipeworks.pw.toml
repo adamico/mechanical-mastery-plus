@@ -1,13 +1,13 @@
 name = "kc00l's Pipeworks"
-filename = "pipeworks-0.4.3.jar"
+filename = "pipeworks-0.5.0.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "90c9682f567ddd37f25043715f40444128eb4a28"
+hash-format = "sha256"
+hash = "a0c5c5f799a88d0dd006e87da8140662cef44cffd3f09f53be05eb7c5d80ce43"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9632731
+file-id = 10701444
 project-id = 1730637

@@ -1,13 +1,13 @@
 name = "Wireworks"
-filename = "wireworks-0.7.0.jar"
+filename = "wireworks-0.7.1.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "69c019bdf5b329540e471e2fe375dca8531bc943"
+hash-format = "sha256"
+hash = "bee2d345f675615fde59dc72201f5ca7e80d8eb9e3bb473b19418bb2decd20b9"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9631718
+file-id = 10701442
 project-id = 1721198
