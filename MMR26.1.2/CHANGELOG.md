@@ -2,7 +2,13 @@
 
 ## Unreleased
 
+## 0.0.8
+
 - EMI shows how the Pelican makes the Vital Essence, on the Vital Essence and on the Pelican; the page failed to load. It comes with Mechanical Mastery Reborn Core 0.3.1 (#379).
+
+### Mods
+
+- Updated Mechanical Mastery Reborn Core: `mechanicalmasteryreborn-0.3.0.jar` → `mechanicalmasteryreborn-0.3.1.jar`
 
 ## 0.0.7
 
