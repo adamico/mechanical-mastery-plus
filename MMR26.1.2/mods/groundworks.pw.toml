@@ -1,13 +1,13 @@
 name = "Groundworks"
-filename = "groundworks-0.7.1.jar"
+filename = "groundworks-0.8.0.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "44484a8b1257a44838fa60b9420caa4027f510ae"
+hash-format = "sha256"
+hash = "fa0ff38bf6b010c3615a592e0e5f294714a3d3a09736b3f16adb1059b56c422d"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9494770
+file-id = 10701424
 project-id = 1717892

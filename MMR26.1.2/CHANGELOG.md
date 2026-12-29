@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Belts, pipes, ladders and chains start a stretch with a key of its own, **Stretch**, `N` by default, instead of a sneak-click: press it at a block to start, again to add an anchor, and in the air to clear it; a click lays it as before. A sneak-click now places one block, as vanilla does. It comes with Groundworks 0.8.0, which a client and its server must both have (5thlayer/groundworks#89). Beltworks 0.6.0, Craftworks 0.11.8, Fieldworks 0.8.0, Pipeworks 0.5.0 and Wireworks 0.7.1, which require it, replace the older releases.
 - Beltworks 0.5.10 replaces 0.5.9: a loader whose source pauses, such as one fed by a Harvester, loads at its belt's start again instead of behind the last item down the belt, so the belt no longer fills backwards from its far end.
 - TimberReplant and Spice of Life: Carrot Edition join the pack. Beltworks 0.5.9, Craftworks 0.11.7, Pipeworks 0.4.3 and Wireworks 0.7.0 replace the older releases, and EpheroLib, which no mod needs, leaves.
 - Food keeps its quality through life's chain: the Cooking Pot, the Artisan Press and the Assembler give what they make the average quality of the food that went in. Agritech's planters grow better crops on better soil and fertilizer, and an Animal Pen's eggs, milk, wool and meat are better the better its animals were last fed (#365).

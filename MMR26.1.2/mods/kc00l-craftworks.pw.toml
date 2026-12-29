@@ -1,13 +1,13 @@
 name = "kc00l's Craftworks"
-filename = "craftworks-0.11.7.jar"
+filename = "craftworks-0.11.8.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "594825b499219f83bc340e45a6a9c49431dc4f58"
+hash-format = "sha256"
+hash = "6b8cbff83d16fcc1fedf8da02d5b06525db40f665201efe0c90c91644c903ca1"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9632189
+file-id = 10701457
 project-id = 1715876

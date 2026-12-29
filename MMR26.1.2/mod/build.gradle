@@ -98,9 +98,9 @@ tasks.named('test') {
 // CI runner needs no build of the suite. They run on a game test server of their own, suiteGameTestServer, with those
 // mods and the pack's recipes for them as a datapack, suite_pack/; the gameTestServer run keeps none of them, so it
 // still proves the mod plays alone. Only the gametest source set, which never ships, names a suite mod.
-def machines = ['curse.maven:kc00l-craftworks-1715876:9560983', 'curse.maven:fieldworks-1737485:9555941',
-                'curse.maven:groundworks-1717892:9494770', 'curse.maven:voidworks-1742531:9450242']
-def suiteMods = machines + ['curse.maven:wireworks-1721198:9373965']
+def machines = ['curse.maven:kc00l-craftworks-1715876:10701457', 'curse.maven:fieldworks-1737485:10701459',
+                'curse.maven:groundworks-1717892:10701424', 'curse.maven:voidworks-1742531:9450242']
+def suiteMods = machines + ['curse.maven:wireworks-1721198:10701442']
 def shop = [adminShop, 'curse.maven:patchouli-306770:8404543', ftbTeams, ftbLibrary]
 def suiteTestReport = layout.buildDirectory.file('reports/suite-gametest.xml').get().asFile
 
