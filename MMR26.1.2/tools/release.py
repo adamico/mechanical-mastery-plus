@@ -11,6 +11,8 @@
 # releases/<version>/, and the release is committed and tagged with the zip's sha256. It runs the
 # tool's tests first, and a failure before the commit puts every file back. A later export never
 # matches the zip byte for byte, so the zip it exported is the release's.
+# It refuses recipes that use an item, block or fluid the companion mod's released version named in
+# mods/ doesn't have, since they wouldn't load.
 # It runs on main only, since only main commits index.toml and pack.toml (AGENTS.md).
 #
 # publish sends a cut release to its sites, in order: the client zip to CurseForge, the server pack
@@ -56,6 +58,10 @@ TITLE_SCREEN = "config/fancymenu/customization/title_screen.txt"
 CUT_FILES = ["pack.toml", "index.toml", "CHANGELOG.md", TITLE_SCREEN]
 SERVER_CONFIG = "server_files/server-setup-config.yaml"
 SITES = ["curseforge", "server", "github"]
+# The companion mod's id: its ids' namespace, and what its jars and release tags are named after.
+COMPANION = "mechanicalmasteryreborn"
+COMPANION_JAR = re.compile(rf"{COMPANION}-(.+)\.jar")
+COMPANION_ID = re.compile(rf"{COMPANION}:[a-z0-9_./-]+")
 # Below this version the pack is an alpha (the root GLOSSARY.md).
 FIRST_PAST_ALPHA = (0, 1, 0)
 
@@ -83,6 +89,9 @@ class Pack:
 
     def tag(self, version):
         return f"{self.tag_prefix}{version}"
+
+    def has_tag(self, tag):
+        return bool(self.git("rev-parse", "-q", "--verify", f"refs/tags/{tag}", check=False))
 
     def client_zip(self, version):
         return self.root / "releases" / version / f"{self.slug}-{version}.zip"
@@ -128,6 +137,50 @@ class Pack:
         for p in sorted(old.keys() - new.keys(), key=by_name(old)):
             lines.append(f"- Removed {old[p]['name']}")
         return lines
+
+    def companion_version(self):
+        """The companion mod's version named in mods/, or None when the pack doesn't have it."""
+        jars = (COMPANION_JAR.fullmatch(m["filename"]) for m in self.manifest_at(None)[1])
+        return next((jar[1] for jar in jars if jar), None)
+
+    def companion_ids(self, version):
+        """The items, blocks and fluids of the companion mod's released <version>, by its item definitions and
+        blockstates at its tag: its Java sources build some ids, and the checkout can be ahead of the release."""
+        tag = f"{COMPANION}-v{version}"
+        if not self.has_tag(tag):
+            raise Refused(f"the pack names its companion mod {version}, but the tag {tag} doesn't exist here, so its "
+                          f"recipes can't be checked; fetch it first: git fetch origin tag {tag}")
+        assets = f"mod/src/main/resources/assets/{COMPANION}"
+        paths = self.text("ls-tree", "-r", "--name-only", tag, "--", f"{assets}/items/", f"{assets}/blockstates/")
+        # An item definition can sit in a subfolder, which its id then names too.
+        return {f"{COMPANION}:{path.removeprefix(assets).split('/', 2)[2].removesuffix('.json')}"
+                for path in paths.splitlines()}
+
+    def check_recipes(self):
+        """Refuses recipes that use a companion mod's id its version in mods/ doesn't have, listing each."""
+        data = self.root / "kubejs/data"
+        used = {path.relative_to(data): used_ids(json.loads(path.read_text()))
+                for path in sorted(data.glob("*/recipe/**/*.json"))}
+        if not any(used.values()):
+            return
+        version = self.companion_version()
+        if not version:
+            raise Refused(f"the pack's recipes use {COMPANION}: ids, but no jar in mods/ is the companion mod's.")
+        known = self.companion_ids(version)
+        lacking = [f"  {path}: {', '.join(sorted(ids - known))}" for path, ids in used.items() if ids - known]
+        if lacking:
+            raise Refused(f"{len(lacking)} of the pack's recipes use what its companion mod {version}, the version mods/ "
+                          f"names, doesn't have:\n" + "\n".join(lacking))
+
+
+def used_ids(recipe):
+    """The companion mod's items, blocks and fluids <recipe> uses. A type, a tag and what a data component
+    holds, such as a gate pearl's gateway, are ids of other things."""
+    if isinstance(recipe, dict):
+        return {id for key, value in recipe.items() if key not in ("type", "tag", "components") for id in used_ids(value)}
+    if isinstance(recipe, list):
+        return {id for value in recipe for id in used_ids(value)}
+    return {recipe} if isinstance(recipe, str) and COMPANION_ID.fullmatch(recipe) else set()
 
 
 def by_project(mods):
@@ -197,8 +250,9 @@ def cut(pack, version, packwiz, out=print):
         raise Refused("a cut commits index.toml and pack.toml, which only main commits: cut on main.")
     if pack.text("status", "--porcelain", "--", "."):
         raise Refused("the pack folder has changes; commit or stash them first.")
-    if pack.git("rev-parse", "-q", "--verify", f"refs/tags/{tag}", check=False):
+    if pack.has_tag(tag):
         raise Refused(f"{tag} already exists.")
+    pack.check_recipes()
     previous = pack.last_release()
     # Before the first tagged release there is no manifest to compare with, so no mod list.
     mods = pack.mod_changes(previous) if previous else []

@@ -4,6 +4,8 @@ Written for the pack and its players: what Mechanical Mastery Reborn Core adds, 
 
 ## Unreleased
 
+- EMI shows the page on how the Pelican makes the Vital Essence, for both; the page failed to load (#379).
+
 ## 0.3.0
 
 - A food made in a Craftworks Assembler keeps its ingredients' average quality on Craftworks 0.11.7, which fixes 5thlayer/craftworks#87 and which the game would not start with before. It needs that Craftworks from now on: with an older one installed, the game refuses to load and names Craftworks 0.11.7, in place of crashing.

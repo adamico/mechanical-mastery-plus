@@ -4,6 +4,7 @@
 #   python3 -m unittest discover -s tools     (or: mise run test)
 import hashlib
 import io
+import json
 import subprocess
 import tempfile
 import unittest
@@ -33,6 +34,9 @@ FILES = {
 def mod(name, filename, project, side="both"):
     return (f'name = "{name}"\nfilename = "{filename}"\nside = "{side}"\n\n'
             f'[update.curseforge]\nfile-id = {project}0001\nproject-id = {project}\n')
+
+
+COMPANION_ASSETS = "mod/src/main/resources/assets/mechanicalmasteryreborn/"
 
 
 class PackFolder:
@@ -74,6 +78,24 @@ class PackFolder:
     def add_entry(self, entry):
         self.write("CHANGELOG.md", self.read("CHANGELOG.md").replace("## Unreleased\n", f"## Unreleased\n\n- {entry}\n"))
         self.commit(entry)
+
+    def release_companion(self, version, items=(), blockstates=()):
+        """Tags the companion mod's <version> with these item definitions and blockstates, then takes them out of
+        the checkout, and has the pack name that version."""
+        for path in [f"items/{name}" for name in items] + [f"blockstates/{name}" for name in blockstates]:
+            self.write(f"{COMPANION_ASSETS}{path}.json", "{}\n")
+        self.commit(f"Companion mod {version}")
+        self.git("tag", f"mechanicalmasteryreborn-v{version}")
+        self.git("rm", "-rq", "pack/mod")
+        self.name_companion(version)
+
+    def name_companion(self, version):
+        self.write("mods/companion.pw.toml", mod("Companion", f"mechanicalmasteryreborn-{version}.jar", 14))
+        self.commit(f"Take companion mod {version}")
+
+    def add_recipe(self, name, recipe):
+        self.write(f"kubejs/data/mechanicalmasteryreborn/recipe/{name}.json", json.dumps(recipe))
+        self.commit(name)
 
     def cut(self, version, packwiz=None):
         release.cut(self.pack, version, packwiz or FakePackwiz(self.root), out=self.out.append)
@@ -161,6 +183,65 @@ class Cut(unittest.TestCase):
         self.folder.cut("0.0.1")
         with self.assertRaisesRegex(Refused, "nothing changed since test-v0.0.1"):
             self.folder.cut("0.0.2")
+
+    def assert_refused_leaving_nothing(self, pattern):
+        head = self.folder.git("rev-parse", "HEAD")
+        with self.assertRaisesRegex(Refused, pattern) as refused:
+            self.folder.cut("0.0.1")
+        self.assertEqual(head, self.folder.git("rev-parse", "HEAD"))
+        self.assertEqual("", self.folder.git("status", "--porcelain", "--ignored"))
+        self.assertEqual("", self.folder.git("tag", "-l", "test-v*"))
+        return str(refused.exception)
+
+    def test_refuses_recipes_using_ids_the_named_companion_mod_lacks_and_lists_them(self):
+        self.folder.release_companion("0.2.0", items=["aureate_essence"])
+        self.folder.add_recipe("assembling/aureate_essence", {
+            "type": "craftworks:assembling",
+            "ingredients": [{"ingredient": "mechanicalmasteryreborn:iron_coin", "count": 4},
+                            {"ingredient": "mechanicalmasteryreborn:gold_coin"}],
+            "results": [{"id": "mechanicalmasteryreborn:aureate_essence"}]})
+        self.folder.add_recipe("assembling/molten_iron", {
+            "type": "craftworks:assembling", "ingredients": [{"ingredient": "minecraft:iron_ingot"}],
+            "fluid_results": [{"id": "mechanicalmasteryreborn:molten_iron", "amount": 90}]})
+        # Only the checkout has these, so the released one still lacks them.
+        self.folder.write(f"{COMPANION_ASSETS}items/iron_coin.json", "{}\n")
+        self.folder.commit("The next companion mod")
+
+        message = self.assert_refused_leaving_nothing("companion mod 0.2.0")
+
+        self.assertIn("\n  mechanicalmasteryreborn/recipe/assembling/aureate_essence.json: "
+                      "mechanicalmasteryreborn:gold_coin, mechanicalmasteryreborn:iron_coin\n", message)
+        self.assertIn("\n  mechanicalmasteryreborn/recipe/assembling/molten_iron.json: "
+                      "mechanicalmasteryreborn:molten_iron", message)
+
+    def test_cuts_recipes_whose_ids_the_named_companion_mod_has(self):
+        self.folder.release_companion("0.3.0", items=["iron_coin"], blockstates=["molten_iron"])
+        self.folder.add_recipe("assembling/iron_coin", {
+            "type": "craftworks:assembling",
+            "fluid_ingredients": [{"ingredient": "mechanicalmasteryreborn:molten_iron", "amount": 90}],
+            "results": [{"id": "mechanicalmasteryreborn:iron_coin"}]})
+        self.folder.cut("0.0.1")
+        self.assertIn("test-v0.0.1", self.folder.git("tag", "-l"))
+
+    def test_a_recipes_type_tags_and_components_are_not_items_it_uses(self):
+        self.folder.release_companion("0.3.0", items=["mold"])
+        self.folder.add_recipe("recycling/book", {
+            "type": "mechanicalmasteryreborn:recycling", "ingredient": "#mechanicalmasteryreborn:spoil_classes/meal",
+            "catalyst": {"tag": "mechanicalmasteryreborn:generators"}})
+        self.folder.add_recipe("shop/buy/protection/home_gate_pearl", {
+            "type": "adminshop:item_buying",
+            "result": {"id": "gateways:gate_pearl", "components": {"gateways:gateway": "mechanicalmasteryreborn:home"}}})
+        self.folder.cut("0.0.1")
+        self.assertIn("test-v0.0.1", self.folder.git("tag", "-l"))
+
+    def test_refuses_a_companion_version_with_no_tag(self):
+        self.folder.name_companion("0.4.0")
+        self.folder.add_recipe("assembling/mold", {"results": [{"id": "mechanicalmasteryreborn:mold"}]})
+        self.assert_refused_leaving_nothing("the tag mechanicalmasteryreborn-v0.4.0 doesn't exist")
+
+    def test_refuses_recipes_using_the_companion_mod_when_the_pack_has_none(self):
+        self.folder.add_recipe("assembling/mold", {"results": [{"id": "mechanicalmasteryreborn:mold"}]})
+        self.assert_refused_leaving_nothing("no jar in mods/ is the companion mod's")
 
 
 class Publish(unittest.TestCase):
