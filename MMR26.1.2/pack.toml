@@ -1,12 +1,12 @@
 name = "Mechanical Mastery Reborn"
 author = "kc00l"
-version = "0.0.6"
+version = "0.0.7"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "61c4c7835a0bec4d63e0b6ed7ed88dd77cec47d043f1094640d0001a6618d27d"
+hash = "d2d863bd7be5e7b0fd5f39c83807e7db78531b1bcfb3f230cca1f338ad49d230"
 
 [versions]
 minecraft = "26.1.2"

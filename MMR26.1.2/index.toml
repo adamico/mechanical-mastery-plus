@@ -58,7 +58,7 @@ hash = "4c68ab99c906dd487952f61bf33c0635039a8bbff3f02099e3cd8272fe51b4aa"
 
 [[files]]
 file = "config/fancymenu/customization/title_screen.txt"
-hash = "44550e4f5a83d723c43ad2425bb8c1447acc7cf87f6f0ec852d01f962a6a870e"
+hash = "183a1b01d864ab8697d315c13e4305ebff2da92624dfcd40f637e216525098aa"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -1216,7 +1216,7 @@ metafile = true
 
 [[files]]
 file = "mods/mechanical-mastery-reborn-core.pw.toml"
-hash = "e80e6b663a7e699c289c5dab4a0dfdb167d1a4949348037a4e86e93c972e9586"
+hash = "f902a37c8374d19020558a76361a67d6519c8aab0678534ed2b44b0f4875d7c2"
 metafile = true
 
 [[files]]

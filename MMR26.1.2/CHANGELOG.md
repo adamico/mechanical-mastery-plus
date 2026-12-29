@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.0.7
+
 - Mechanical Mastery Reborn Core 0.3.0 replaces 0.2.0: it brings the Pelican, the Homunculus, the Vital Spark, the Wave Caller and food quality through life's chain, which the pack's recipes, Shop and manual already count on, and it is the version made for Craftworks 0.11.7 and later.
 - Belts, pipes, ladders and chains start a stretch with a key of its own, **Stretch**, `N` by default, instead of a sneak-click: press it at a block to start, again to add an anchor, and in the air to clear it; a click lays it as before. A sneak-click now places one block, as vanilla does. It comes with Groundworks 0.8.0, which a client and its server must both have (5thlayer/groundworks#89). Beltworks 0.6.0, Craftworks 0.11.8, Fieldworks 0.8.0, Pipeworks 0.5.0 and Wireworks 0.7.1, which require it, replace the older releases.
 - Beltworks 0.5.10 replaces 0.5.9: a loader whose source pauses, such as one fed by a Harvester, loads at its belt's start again instead of behind the last item down the belt, so the belt no longer fills backwards from its far end.
@@ -18,6 +20,27 @@
 - A Warding Essence takes one Charged Rift Shard, in place of two, so the Assault's Rift Shards keep one Assembler sealing about one essence a minute (#343).
 
 - The Shop sells soul sand, at $2000 like soul soil, since nothing else in the pack gives it.
+
+### Mods
+
+- Added Agritech: Evolved (ATE) (`agritechevolved-2.2.0.7-neoforge-mc26.1.2.jar`)
+- Added Animal Pens (`animal_pen-neoforge-26.1-2.5.2.jar`)
+- Added Cooking for Blockheads (`cookingforblockheads-neoforge-26.1.2-26.1.2.6.jar`)
+- Added Farmer's Delight 26 Neo Ver (`FarmersDelight-26.1.2-1.3.3-fix8.jar`)
+- Added Pantry for Blockheads (`pantryforblockheads-neoforge-26.1.2-26.1.2.8.jar`)
+- Added Quality Food (`quality_food-26.1.2-2.4.7.jar`)
+- Added Refined Cooking (`refinedcooking-neoforge-26.1.2-7.3.1.jar`)
+- Added Spice of Life: Carrot Edition (`solcarrot-26.1-1.19.0.jar`)
+- Added Spoiled (`Spoiled-neoforge-26.1.2-12.1.0.jar`)
+- Added TimberReplant(Fabric/Forge/NeoForge) (`TimberReplant-4.4.0.jar`)
+- Updated Beltworks: `beltworks-0.5.7.jar` → `beltworks-0.6.0.jar`
+- Updated Fieldworks: `fieldworks-0.7.2.jar` → `fieldworks-0.8.0.jar`
+- Updated Groundworks: `groundworks-0.7.1.jar` → `groundworks-0.8.0.jar`
+- Updated kc00l's Craftworks: `craftworks-0.11.5.jar` → `craftworks-0.11.8.jar`
+- Updated kc00l's Pipeworks: `pipeworks-0.4.2.jar` → `pipeworks-0.5.0.jar`
+- Updated Mechanical Mastery Reborn Core: `mechanicalmasteryreborn-0.2.0.jar` → `mechanicalmasteryreborn-0.3.0.jar`
+- Updated Wireworks: `wireworks-0.6.8.jar` → `wireworks-0.7.1.jar`
+- Removed Neo Vitae
 
 ## 0.0.6
 
